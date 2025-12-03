@@ -1,5 +1,4 @@
 from tkinter import Entry, Button, END
-import re
 
 class Calculadora:
     def __init__(self, master):
@@ -64,10 +63,12 @@ class Calculadora:
                 self.total -= float(self.current)
 
         self.display.delete(0,END)
-        self.display.insert(END, f"{self.total:.2f}")
+        self.display.insert(END, self.total)
+        self.current = str(self.total)
+        self.op = ''
 
     def action(self, key):
-        self. display.insert(END,key)
+        self.display.insert(END,key)
 
         if key in '0123456789' or key == '.':
             self.current += key
@@ -77,8 +78,8 @@ class Calculadora:
                 if not self.op:
                     self.total = float(self.current)
                     self.current = ''
+                    self.op = key
 
-            self.op = key
 
     def build_button(self, button, row, col):
         if button == 'C':
